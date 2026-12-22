@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>F&amp;F Hospital &amp; Emergency Ambulance — Dhaka | made by Farshid,F&amp;F</title>
+  <style>
+    * { box-sizing: border-box; }
+    :root {
+      --bg-deep: #041019;
+      --bg-mid: #0a1f30;
+      --card: rgba(11, 31, 48, 0.92);
+      --border: rgba(45, 212, 191, 0.28);
+      --teal: #14b8a6;
+      --teal-bright: #5eead4;
+      --red: #ef4444;
+      --gold: #facc15;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 18% 10%, rgba(20, 184, 166, 0.22), transparent 42%),
+        radial-gradient(circle at 85% 20%, rgba(239, 68, 68, 0.18), transparent 42%),
+        linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-mid) 100%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.55;
+    }
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(4, 16, 25, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 2px solid var(--teal);
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-weight: 900;
+      font-size: 1.08rem;
+      letter-spacing: 0.03em;
+    }
+    .cross-badge {
+      background: var(--red);
+      color: #ffffff;
+      font-weight: 900;
+      padding: 0.15rem 0.52rem;
+      border-radius: 7px;
+      font-size: 0.85rem;
+    }
+    .nav-links {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      font-size: 0.86rem;
+    }
+    .nav-links a {
+      color: #ccfbf1;
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .sos-pill {
+      background: var(--red);
+      color: #ffffff !important;
+      padding: 0.38rem 0.85rem;
+      border-radius: 999px;
+      font-weight: 900 !important;
+    }
+    .demo-banner {
+      background: rgba(250, 204, 21, 0.14);
+      border-bottom: 1px solid rgba(250, 204, 21, 0.35);
+      color: #fef08a;
+      text-align: center;
+      padding: 0.45rem 1rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    header {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 1.5rem;
+      text-align: center;
+    }
+    h1 {
+      margin: 0 0 0.5rem;
+      font-size: clamp(2rem, 5.5vw, 3.35rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      background: linear-gradient(90deg, #ffffff, #5eead4, #facc15);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .credit {
+      display: inline-block;
+      margin: 0 auto 0.9rem;
+      padding: 0.3rem 0.95rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(250, 204, 21, 0.5);
+      color: var(--gold);
+      font-size: 0.84rem;
+      font-weight: 800;
+    }
+    .sub {
+      margin: 0 auto;
+      max-width: 620px;
+      color: #cbd5e1;
+      font-size: 1rem;
+    }
+    main {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 1rem 1.25rem 3.5rem;
+      display: grid;
+      gap: 2rem;
+    }
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 1.2rem;
+      align-items: start;
+    }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 1.4rem;
+      display: grid;
+      gap: 0.95rem;
+    }
+    h2 {
+      margin: 0;
+      font-size: 1.26rem;
+      color: #ffffff;
+    }
+    label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--teal-bright);
+      margin-bottom: 0.3rem;
+    }
+    select, input {
+      width: 100%;
+      padding: 0.7rem 0.82rem;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: #061622;
+      color: #ffffff;
+      font-size: 0.92rem;
+      font-family: inherit;
+    }
+    .amb-list {
+      display: grid;
+      gap: 0.55rem;
+    }
+    .amb-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.78rem 0.95rem;
+      border-radius: 13px;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      background: rgba(6, 22, 34, 0.85);
+      cursor: pointer;
+    }
+    .amb-card.selected {
+      border: 2px solid var(--red);
+      background: rgba(239, 68, 68, 0.14);
+    }
+    .btn {
+      border: none;
+      border-radius: 11px;
+      padding: 0.82rem 1.15rem;
+      font-weight: 900;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-red {
+      background: linear-gradient(90deg, #dc2626, #ef4444);
+      color: #ffffff;
+      width: 100%;
+      box-shadow: 0 10px 24px rgba(239, 68, 68, 0.32);
+    }
+    .btn-teal {
+      background: var(--teal);
+      color: #042f2e;
+    }
+    .btn-dark {
+      background: #132c40;
+      color: #e2e8f0;
+      border: 1px solid var(--border) !important;
+    }
+    /* Ambulance Map */
+    .map-box {
+      background: #040e16;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      height: 225px;
+      position: relative;
+      overflow: hidden;
+    }
+    .map-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(45, 212, 191, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(45, 212, 191, 0.1) 1px, transparent 1px);
+      background-size: 26px 26px;
+    }
+    .route-track {
+      position: absolute;
+      top: 54%;
+      left: 15%;
+      right: 15%;
+      height: 6px;
+      border-radius: 999px;
+      background: #1e293b;
+    }
+    .route-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--red), var(--teal));
+      transition: width 0.35s linear;
+    }
+    .map-pin {
+      position: absolute;
+      top: 54%;
+      transform: translate(-50%, -50%);
+      padding: 0.24rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+    .pin-hosp {
+      left: 15%;
+      background: var(--teal);
+      color: #042f2e;
+    }
+    .pin-home {
+      left: 85%;
+      background: var(--gold);
+      color: #1c1917;
+    }
+    .amb-icon {
+      position: absolute;
+      top: 40%;
+      left: 15%;
+      transform: translate(-50%, -50%);
+      font-size: 1.8rem;
+      transition: left 0.35s linear;
+    }
+    .hud-bar {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+    .hud-chip {
+      background: rgba(4, 16, 25, 0.88);
+      border: 1px solid var(--border);
+      padding: 0.26rem 0.68rem;
+      border-radius: 999px;
+      color: #ccfbf1;
+    }
+    .dispatch-info {
+      display: none;
+      background: rgba(6, 22, 34, 0.92);
+      border: 1px solid var(--red);
+      border-radius: 13px;
+      padding: 0.9rem;
+      font-size: 0.86rem;
+      gap: 0.45rem;
+    }
+    .dispatch-info.show { display: grid; }
+    /* Doctors Grid */
+    .docs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    .doc-card {
+      background: rgba(6, 22, 34, 0.86);
+      border: 1px solid rgba(45, 212, 191, 0.22);
+      border-top: 3px solid var(--teal);
+      border-radius: 15px;
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .dept-tag {
+      display: inline-block;
+      align-self: flex-start;
+      padding: 0.18rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(20, 184, 166, 0.18);
+      color: var(--teal-bright);
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+    .doc-card h3 {
+      margin: 0.35rem 0 0.2rem;
+      font-size: 1.04rem;
+      color: #ffffff;
+    }
+    .doc-card p {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .appt-list {
+      display: grid;
+      gap: 0.55rem;
+    }
+    .appt-row {
+      background: rgba(6, 22, 34, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 0.7rem 0.95rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-size: 0.86rem;
+    }
+    /* First Aid Accordion */
+    .aid-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.9rem;
+    }
+    .aid-card {
+      background: rgba(6, 22, 34, 0.85);
+      border: 1px solid rgba(250, 204, 21, 0.25);
+      border-radius: 14px;
+      padding: 1.05rem;
+    }
+    .aid-card h3 {
+      margin: 0 0 0.35rem;
+      font-size: 0.98rem;
+      color: var(--gold);
+    }
+    .aid-card p {
+      margin: 0;
+      font-size: 0.84rem;
+      color: #cbd5e1;
+    }
+    /* Booking Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 8, 14, 0.82);
+      backdrop-filter: blur(5px);
+      display: none;
+      place-items: center;
+      padding: 1rem;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal-box {
+      width: 100%;
+      max-width: 420px;
+      background: #0a1f30;
+      border: 1px solid var(--teal);
+      border-radius: 18px;
+      padding: 1.35rem;
+      display: grid;
+      gap: 0.85rem;
+    }
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(6, 78, 59, 0.96);
+      border: 1px solid #6ee7b7;
+      color: #ecfdf5;
+      padding: 0.55rem 1.15rem;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      display: none;
+      z-index: 60;
+    }
+    .toast.show { display: block; }
+    footer {
+      text-align: center;
+      padding: 0 1.25rem 2.5rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    @media (max-width: 860px) {
+      .split-grid, .docs-grid, .aid-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-banner">
+    Fictional Demo App (made by Farshid,F&amp;F) &bull; For any real medical emergency in Bangladesh, dial <strong>999</strong> immediately.
+  </div>
+
+  <nav>
+    <div class="brand">
+      <span class="cross-badge">+</span>
+      <span>F&amp;F HOSPITAL &amp; AMBULANCE</span>
+    </div>
+    <div class="nav-links">
+      <a href="#ambulance">Ambulance</a>
+      <a href="#doctors">Doctors</a>
+      <a href="#first-aid">First Aid</a>
+      <a class="sos-pill" href="#ambulance">24/7 Dispatch</a>
+    </div>
+  </nav>
+
+  <header>
+    <h1>F&amp;F Hospital &amp; Emergency Ambulance</h1>
+    <div><span class="credit">made by Farshid,F&amp;F</span></div>
+    <p class="sub">
+      24/7 Dhaka emergency ambulance dispatch, specialist doctor appointments, and quick first-aid reference in one place.
+    </p>
+  </header>
+
+  <main>
+    <!-- Ambulance Dispatch -->
+    <section id="ambulance" class="split-grid">
+      <div class="panel">
+        <h2>Request Emergency Ambulance</h2>
+
+        <div>
+          <label for="pickup-zone">Dhaka Pickup Location</label>
+          <select id="pickup-zone">
+            <option value="Dhanmondi 27">Dhanmondi 27 (6 mins away)</option>
+            <option value="Gulshan 2">Gulshan 2 (8 mins away)</option>
+            <option value="Uttara Sector 7">Uttara Sector 7 (11 mins away)</option>
+            <option value="Mirpur 10">Mirpur 10 (9 mins away)</option>
+            <option value="Mohammadpur">Mohammadpur (7 mins away)</option>
+            <option value="Motijheel">Motijheel (10 mins away)</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="hosp-dest">Destination Hospital</label>
+          <select id="hosp-dest">
+            <option value="F&F General Hospital (Dhanmondi)">F&amp;F General Hospital (Dhanmondi)</option>
+            <option value="F&F Cardiac & ICU Center (Gulshan)">F&amp;F Cardiac &amp; ICU Center (Gulshan)</option>
+            <option value="Dhaka Medical College Hospital">Dhaka Medical College Hospital</option>
+          </select>
+        </div>
+
+        <div>
+          <label>Select Ambulance Type</label>
+          <div id="amb-list" class="amb-list"></div>
+        </div>
+
+        <button id="dispatch-btn" class="btn btn-red" type="button">Dispatch Ambulance Now &rarr;</button>
+      </div>
+
+      <div class="panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <h2>Live Ambulance GPS Tracker</h2>
+          <span id="amb-eta" style="font-size:0.84rem;font-weight:800;color:#facc15;">Standby</span>
+        </div>
+
+        <div class="map-box">
+          <div class="map-grid"></div>
+          <div class="hud-bar">
+            <span id="amb-status" class="hud-chip">Unit Ready</span>
+            <span id="amb-fare-chip" class="hud-chip">Est. Fee: &#2547; 1,200</span>
+          </div>
+          <div class="route-track"><div id="route-fill" class="route-fill"></div></div>
+          <div class="map-pin pin-hosp">F&amp;F Base</div>
+          <div id="pin-home" class="map-pin pin-home">Dhanmondi</div>
+          <div id="amb-icon" class="amb-icon">&#128657;</div>
+        </div>
+
+        <div id="dispatch-info" class="dispatch-info" aria-live="polite">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong id="unit-code" style="color:#ffffff;">Unit AMB-04 &bull; Paramedic Team</strong>
+            <span style="background:rgba(239,68,68,0.25);color:#fecdd3;padding:0.18rem 0.6rem;border-radius:999px;font-size:0.75rem;font-weight:900;">SIREN ACTIVE</span>
+          </div>
+          <div id="dispatch-details" style="color:#cbd5e1;"></div>
+          <button id="cancel-amb" class="btn btn-dark" style="padding:0.5rem;font-size:0.8rem;" type="button">Cancel Dispatch</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Specialist Doctors -->
+    <section id="doctors" class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
+        <h2>Book Specialist Doctor Serial</h2>
+        <span style="font-size:0.82rem;color:#5eead4;font-weight:700;">Evening Chamber: 5:00 PM &ndash; 10:00 PM</span>
+      </div>
+      <div id="docs-grid" class="docs-grid"></div>
+
+      <div style="margin-top:0.5rem;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.55rem;">
+          <strong style="font-size:0.95rem;color:#facc15;">Your Saved Serial Appointments</strong>
+          <button id="clear-appts" class="btn btn-dark" style="padding:0.35rem 0.75rem;font-size:0.76rem;" type="button">Clear</button>
+        </div>
+        <div id="appt-list" class="appt-list"></div>
+      </div>
+    </section>
+
+    <!-- First Aid Quick Cards -->
+    <section id="first-aid" class="panel">
+      <h2>Quick First-Aid Reference</h2>
+      <div class="aid-grid">
+        <article class="aid-card">
+          <h3>Minor Burns</h3>
+          <p>Cool the area under clean running water for 15&ndash;20 minutes. Do not apply ice, butter, or toothpaste.</p>
+        </article>
+        <article class="aid-card">
+          <h3>Heat Exhaustion</h3>
+          <p>Move to a cool shaded room, loosen tight clothing, and sip Oral Rehydration Salts (ORS) slowly.</p>
+        </article>
+        <article class="aid-card">
+          <h3>Small Cuts &amp; Scrapes</h3>
+          <p>Press gently with clean sterile gauze to stop bleeding, rinse with clean water, and cover with a bandage.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    F&amp;F Hospital &amp; Emergency Ambulance (Fictional Demo Portal) &bull; made by Farshid,F&amp;F
+  </footer>
+
+  <!-- Serial Booking Modal -->
+  <div id="book-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-doc-name">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h3 id="modal-doc-name" style="margin:0;color:#ffffff;">Book Serial</h3>
+        <button id="close-modal" class="btn btn-dark" style="padding:0.35rem 0.7rem;font-size:0.8rem;" type="button">Close</button>
+      </div>
+      <div>
+        <label for="pat-name">Patient Name</label>
+        <input id="pat-name" type="text" placeholder="e.g., Farshid" />
+      </div>
+      <div>
+        <label for="pat-date">Appointment Date</label>
+        <input id="pat-date" type="date" value="2026-12-23" />
+      </div>
+      <div>
+        <label for="pat-slot">Evening Time Slot</label>
+        <select id="pat-slot">
+          <option value="06:00 PM">06:00 PM</option>
+          <option value="07:30 PM">07:30 PM</option>
+          <option value="09:00 PM">09:00 PM</option>
+        </select>
+      </div>
+      <button id="confirm-serial" class="btn btn-teal" type="button">Confirm Serial Token</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const APPT_KEY = "ff_hospital_appts_v1";
+
+    const ambulances = [
+      { id: "bls", name: "Basic Life Support (AC)", desc: "Oxygen cylinder, stretcher & trained paramedic", fee: 1200, mins: 6 },
+      { id: "icu", name: "Mobile ICU Ambulance", desc: "Ventilator, cardiac monitor & emergency doctor", fee: 3500, mins: 8 },
+      { id: "neo", name: "Pediatric & Neonatal Unit", desc: "Incubator support & specialist nurse team", fee: 3000, mins: 7 }
+    ];
+
+    const doctors = [
+      { name: "Prof. Dr. Farhan Mahmud", dept: "Cardiology", qual: "MBBS, FCPS, MD (Cardiology)", fee: 1200 },
+      { name: "Dr. Nusrat Jahan", dept: "Pediatrics", qual: "MBBS, DCH, FCPS (Child Health)", fee: 1000 },
+      { name: "Dr. Tanvir Ahmed", dept: "Medicine", qual: "MBBS, FCPS (Internal Medicine)", fee: 1000 },
+      { name: "Dr. Saima Chowdhury", dept: "Orthopedics", qual: "MBBS, MS (Ortho Surgery)", fee: 1100 },
+      { name: "Dr. Rafiqul Islam", dept: "Neurology", qual: "MBBS, MD (Neurology)", fee: 1300 },
+      { name: "Dr. Meherun Nesa", dept: "ENT & Surgery", qual: "MBBS, DLO, FCPS", fee: 900 }
+    ];
+
+    let selectedAmb = "bls";
+    let ambTimer = null;
+    let bookingDoc = null;
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 1900);
+    }
+
+    function renderAmbulances() {
+      const list = document.getElementById("amb-list");
+      list.innerHTML = "";
+      ambulances.forEach((a) => {
+        const card = document.createElement("div");
+        card.className = "amb-card" + (a.id === selectedAmb ? " selected" : "");
+        card.innerHTML = `
+          <div>
+            <strong style="font-size:0.94rem;">&#128657; ${a.name}</strong>
+            <div style="font-size:0.78rem;color:#94a3b8;">${a.desc}</div>
+          </div>
+          <div style="text-align:right;">
+            <strong style="color:#facc15;font-size:1rem;">&#2547; ${a.fee.toLocaleString()}</strong>
+            <div style="font-size:0.74rem;color:#5eead4;">~${a.mins} min</div>
+          </div>
+        `;
+        card.onclick = () => {
+          selectedAmb = a.id;
+          document.getElementById("amb-fare-chip").textContent = `Est. Fee: ৳ ${a.fee.toLocaleString()}`;
+          renderAmbulances();
+        };
+        list.appendChild(card);
+      });
+    }
+
+    document.getElementById("pickup-zone").onchange = (e) => {
+      document.getElementById("pin-home").textContent = e.target.value.split(" ")[0];
+    };
+
+    document.getElementById("dispatch-btn").onclick = () => {
+      const zone = document.getElementById("pickup-zone").value;
+      const dest = document.getElementById("hosp-dest").value;
+      const amb = ambulances.find((a) => a.id === selectedAmb) || ambulances[0];
+      const unitNo = "AMB-" + Math.floor(10 + Math.random() * 89);
+
+      document.getElementById("unit-code").textContent = `Unit ${unitNo} • ${amb.name}`;
+      document.getElementById("dispatch-details").textContent = `Pickup: ${zone} → ${dest} • Est. Fee: ৳ ${amb.fee.toLocaleString()}`;
+      document.getElementById("dispatch-info").classList.add("show");
+
+      clearInterval(ambTimer);
+      let pct = 0;
+      const fill = document.getElementById("route-fill");
+      const icon = document.getElementById("amb-icon");
+      const status = document.getElementById("amb-status");
+      const eta = document.getElementById("amb-eta");
+
+      fill.style.width = "0%";
+      icon.style.left = "15%";
+      status.textContent = "Siren En Route...";
+      eta.textContent = `ETA: ${amb.mins} mins`;
+      showToast(`${unitNo} dispatched to ${zone}!`);
+
+      ambTimer = setInterval(() => {
+        pct += 10;
+        fill.style.width = `${pct}%`;
+        icon.style.left = `${15 + (pct * 0.7)}%`;
+        const rem = Math.max(0, Math.ceil(amb.mins * (1 - pct / 100)));
+        eta.textContent = rem > 0 ? `ETA: ${rem} min` : "Arrived!";
+        if (pct >= 100) {
+          clearInterval(ambTimer);
+          status.textContent = "Ambulance Arrived at Pickup!";
+          showToast(`Unit ${unitNo} has arrived at ${zone}!`);
+        }
+      }, 650);
+    };
+
+    document.getElementById("cancel-amb").onclick = () => {
+      clearInterval(ambTimer);
+      document.getElementById("dispatch-info").classList.remove("show");
+      document.getElementById("route-fill").style.width = "0%";
+      document.getElementById("amb-icon").style.left = "15%";
+      document.getElementById("amb-status").textContent = "Unit Ready";
+      document.getElementById("amb-eta").textContent = "Standby";
+      showToast("Dispatch cancelled.");
+    };
+
+    /* Doctors & Appointments */
+    function loadAppts() {
+      try { return JSON.parse(localStorage.getItem(APPT_KEY)) || []; } catch (e) { return []; }
+    }
+
+    function saveAppt(rec) {
+      try {
+        const list = loadAppts();
+        list.unshift(rec);
+        localStorage.setItem(APPT_KEY, JSON.stringify(list.slice(0, 10)));
+      } catch (e) {}
+      renderAppts();
+    }
+
+    function renderAppts() {
+      const box = document.getElementById("appt-list");
+      const list = loadAppts();
+      if (!list.length) {
+        box.innerHTML = '<div class="appt-row"><span style="color:#94a3b8;">No serial tokens booked yet.</span></div>';
+        return;
+      }
+      box.innerHTML = "";
+      list.forEach((a) => {
+        const row = document.createElement("div");
+        row.className = "appt-row";
+        row.innerHTML = `
+          <span><strong>${a.token}</strong> &bull; ${a.doc} (${a.patient})</span>
+          <span style="color:#5eead4;font-weight:800;">${a.date} at ${a.slot}</span>
+        `;
+        box.appendChild(row);
+      });
+    }
+
+    function renderDoctors() {
+      const grid = document.getElementById("docs-grid");
+      grid.innerHTML = "";
+      doctors.forEach((d) => {
+        const card = document.createElement("article");
+        card.className = "doc-card";
+        card.innerHTML = `
+          <div>
+            <span class="dept-tag">${d.dept}</span>
+            <h3>${d.name}</h3>
+            <p>${d.qual}</p>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(45,212,191,0.18);padding-top:0.7rem;">
+            <strong style="color:#facc15;">Fee: &#2547; ${d.fee.toLocaleString()}</strong>
+            <button class="btn btn-teal" style="padding:0.5rem 0.85rem;font-size:0.8rem;" type="button">Get Serial</button>
+          </div>
+        `;
+        card.querySelector("button").onclick = () => {
+          bookingDoc = d;
+          document.getElementById("modal-doc-name").textContent = `Serial: ${d.name}`;
+          document.getElementById("book-modal").classList.add("open");
+        };
+        grid.appendChild(card);
+      });
+    }
+
+    const modal = document.getElementById("book-modal");
+    document.getElementById("close-modal").onclick = () => modal.classList.remove("open");
+    modal.onclick = (e) => { if (e.target === modal) modal.classList.remove("open"); };
+
+    document.getElementById("confirm-serial").onclick = () => {
+      if (!bookingDoc) return;
+      const patient = document.getElementById("pat-name").value.trim() || "Farshid";
+      const date = document.getElementById("pat-date").value || "2026-12-23";
+      const slot = document.getElementById("pat-slot").value;
+      const token = "SL-" + Math.floor(10 + Math.random() * 89);
+
+      saveAppt({ token, doc: bookingDoc.name, patient, date, slot });
+      modal.classList.remove("open");
+      showToast(`Serial ${token} confirmed for ${bookingDoc.name}!`);
+    };
+
+    document.getElementById("clear-appts").onclick = () => {
+      try { localStorage.removeItem(APPT_KEY); } catch (e) {}
+      renderAppts();
+    };
+
+    renderAmbulances();
+    renderDoctors();
+    renderAppts();
+  </script>
+</body>
+</html>
